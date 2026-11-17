@@ -4,8 +4,8 @@
 > system design — with every lesson, mistake, and revision tracked in the open.
 
 **Learner:** [Akash Yadav](https://github.com/akki2104) · Software Engineer
-**Started:** 2026-06-28 · **Last session:** 2026-09-26
-**Progress:** 45 of 88 planned topics (~51%) · 1 case study · 1 of 6 LLD sessions
+**Started:** 2026-06-28 · **Last updated:** 2026-11-17
+**Progress:** 49 of 88 planned topics (~56%) · 2 case studies · 1 of 6 LLD sessions · 3 build projects designed
 
 ---
 
@@ -33,8 +33,8 @@ one that eventually forced a full restructure of the plan.
 | **2 — Data Storage Foundations** | 020–031 | ✅ Complete |
 | **3 — Caching** | 032–037 | ✅ Complete |
 | **4 — Scaling & Distributing Data** | 038–044 | ✅ Complete |
-| **5 — Distributed Systems Theory** | 045–057 | ⬜ Next |
-| **6 — Messaging, Streaming & Async** | 058–066 | ⬜ Not started |
+| **5 — Distributed Systems Theory** | 045–057 | 🔄 056 done (pulled forward) |
+| **6 — Messaging, Streaming & Async** | 058–066 | 🔄 In progress (058, 059 done) |
 | **7 — Reliability, Resilience & Ops** | 067–079 | ⬜ Not started |
 | **8 — Security & Identity** | 080–088 | ⬜ Not started |
 | **9 — Specialized Building Blocks** | 089–101 | 🔄 098 done (pulled forward for TinyURL) |
@@ -46,11 +46,29 @@ one that eventually forced a full restructure of the plan.
 
 | Track | Progress | Latest |
 |-------|----------|--------|
-| **Case Studies** | 1 / 14 | [CS001 — TinyURL / URL Shortener](CaseStudies/CS001_TinyURL.md) *(2026-09-26)* |
+| **Case Studies** | 2 / 19 | [CS001 — TinyURL](CaseStudies/CS001_TinyURL.md), [CS003 — Rate Limiter](CaseStudies/CS003_Rate_Limiter.md) |
 | **LLD** | 1 / 6 sessions | [L001 OOP](LLD/L001_OOP_Fundamentals.md) + [L002 SOLID](LLD/L002_SOLID_Principles.md) *(2026-08-13)* |
 | **Mock Interviews** | 0 / 3 | — |
+| **Build Projects** | 3 designed, 0 built | [FinalizedProjects/](FinalizedProjects/) *(2026-11-17)* |
 
-46 lesson files · 42 revision files · one commit per completed topic.
+One commit per completed topic.
+
+---
+
+## Build projects
+
+Three backend projects chosen to turn this theory into working code. Each has a full design document
+written before any code: requirements, estimation, API, data model, high-level design, deep dives,
+failure handling, tradeoffs, an LLD plan and build milestones. They will be built in this order.
+
+| # | Project | Core problem |
+|---|---------|--------------|
+| 1 | [Ticket Booking / Flash Sale](FinalizedProjects/P01_Ticket_Booking_Flash_Sale.md) | 10,000 users, 100 seats, zero oversells |
+| 2 | [Wallet / Payment Ledger](FinalizedProjects/P02_Wallet_Payment_Ledger.md) | Money never created, lost or moved twice |
+| 3 | [Webhook Delivery Service](FinalizedProjects/P03_Webhook_Delivery_Service.md) | Deliver every event at least once to servers you don't control |
+
+Status: designs finalized, nothing built yet. Each project starts by building the broken version and
+a test that reproduces the bug, and any numbers quoted later will come from a reproducible test.
 
 ---
 
@@ -109,6 +127,7 @@ active-recall answers without notes, and drawing the key diagram from scratch.
 | [`Revision/`](Revision/) | Active-recall Q&A per topic, with collapsible answers — 42 files |
 | [`CaseStudies/`](CaseStudies/) | Guided whiteboard sessions, learner-driven, with honest scoring |
 | [`LLD/`](LLD/) | Low-level design track — OOP, SOLID, patterns, concurrency |
+| [`FinalizedProjects/`](FinalizedProjects/) | Design and build plans for the three backend projects chosen to apply this curriculum |
 | [`InterviewMistakes.md`](InterviewMistakes.md) | Every mistake with root cause, fix, and mnemonic |
 | [`CheatSheets.md`](CheatSheets.md) | One-screen condensed summary per topic |
 | [`Glossary.md`](Glossary.md) | Every term introduced, linked to its source topic |
