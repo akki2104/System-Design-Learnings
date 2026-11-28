@@ -291,4 +291,12 @@ Kept in alphabetical order.
 | Visibility Timeout | SQS mechanism: a received message is hidden for N seconds and reappears if not deleted, giving redelivery | [059](Topics/059_Message_Queues.md) |
 | Publisher Confirm | The broker telling the producer it has stored the message | [059](Topics/059_Message_Queues.md) |
 
+| Kafka Log / Offset | An ordered, append-only, retained log; each message has an offset, reading doesn't delete, and each consumer keeps its own offset (bookmark), enabling replay | [060](Topics/060_Log_Based_Streaming_Kafka.md) |
+| Topic / Partition | A topic is a named stream split into partitions; each partition is an ordered log and the unit of scaling and ordering | [060](Topics/060_Log_Based_Streaming_Kafka.md) |
+| Partition Key | The key hashed to choose a partition, keeping all events for one key in one partition (ordered); a shard key with hot-key and repartitioning caveats | [060](Topics/060_Log_Based_Streaming_Kafka.md) |
+| Consumer Group | Consumers sharing a topic: each partition is read by exactly one consumer in the group; separate groups each receive every message | [060](Topics/060_Log_Based_Streaming_Kafka.md) |
+| In-Sync Replica (ISR) / acks | A follower that is caught up with the leader; acks (0/1/all) sets how many copies must exist before the producer is told the write succeeded | [060](Topics/060_Log_Based_Streaming_Kafka.md) |
+| Consumer Lag | Latest offset minus the consumer's committed offset; the Kafka equivalent of queue depth | [060](Topics/060_Log_Based_Streaming_Kafka.md) |
+| Log Compaction | Retention mode that keeps only the latest value per key | [060](Topics/060_Log_Based_Streaming_Kafka.md) |
+
 <!-- Rows added after each lesson -->

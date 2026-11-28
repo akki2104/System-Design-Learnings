@@ -513,3 +513,11 @@ NOT all individually marked — this block is the authoritative record for this 
 | 2026-12-09 | 059 | Message Queues | +30 days | Pending |
 | 2027-01-08 | 059 | Message Queues | +60 days | Pending |
 | 2027-02-07 | 059 | Message Queues | +90 days | Pending |
+
+| 2026-11-29 | 060 | Log-Based Streaming (Kafka) | +1 day | Pending |
+| 2026-12-01 | 060 | Log-Based Streaming (Kafka) | +3 days | Pending |
+| 2026-12-05 | 060 | Log-Based Streaming (Kafka) | +7 days | Pending |
+| 2026-12-13 | 060 | Log-Based Streaming (Kafka) | +15 days | Pending |
+| 2026-12-28 | 060 | Log-Based Streaming (Kafka) | +30 days | Pending |
+| 2027-01-27 | 060 | Log-Based Streaming (Kafka) | +60 days | Pending |
+| 2027-02-26 | 060 | Log-Based Streaming (Kafka) | +90 days | Pending |

@@ -1779,3 +1779,28 @@ QUEUE vs KAFKA vs REDIS LIST: queue deletes on ack, no replay | Kafka retains a 
   Redis List pop+crash = LOST (no ack)
 ```
 ---
+
+### [060] Log-Based Streaming (Kafka)
+```
+KAFKA = append-only RETAINED LOG, not a queue. Message gets an OFFSET; reading DOESN'T delete;
+  each consumer holds its OWN OFFSET (bookmark) -> replay = move the bookmark back.
+TOPIC -> PARTITIONS (each an ordered log; unit of scaling). ORDER ONLY WITHIN A PARTITION.
+  key -> hash(key) % N partitions (same key = same partition = ordered). It's a SHARD KEY (041-043):
+  hot key = hot partition; changing N remaps keys (042).
+
+REPLICATION (039): leader + followers per partition (RF 3). ISR = caught-up followers.
+  acks=0 fire&forget | acks=1 leader only (lost if leader dies first) | acks=all (+min.insync.replicas)
+  durable. COST: latency + some availability (writes refused if too few in sync).
+
+CONSUMER GROUPS: each partition -> ONE consumer in the group; parallelism <= partitions
+  (6 partitions, 10 consumers = 4 idle). Separate groups each get EVERYTHING (pub/sub).
+OFFSET COMMIT: after processing = at-least-once (idempotent consumers, 056); before = at-most-once.
+LAG = latest offset - committed offset.   FAST: sequential appends, page cache, batching, compression.
+RETENTION by time/size; COMPACTION keeps latest per key.
+"EXACTLY-ONCE" = idempotent producer + transactions INSIDE Kafka only (061); outside still need 056.
+
+STORAGE = rate x retention x replication.  5 MB/s x 86,400 x 7 x 3 = 9,072,000 MB ~ 9 TB (provision more)
+KAFKA vs QUEUE: replay, many readers, high throughput, per-key order -> Kafka |
+  task distribution + per-msg retry/delay/DLQ -> queue. Kafka: poison msg blocks its partition, DLQ is DIY.
+```
+---
