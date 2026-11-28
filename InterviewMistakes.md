@@ -15,6 +15,33 @@ Format:
 
 ---
 
+### 2026-11-29 — [Topic 063: Dedup ID used for tracing]
+- Mistake: For "hard to trace the flow" the fix given was the dedup ID.
+- Why it's wrong: A dedup ID stops duplicate processing; tracing across services needs a correlation ID passed through every event plus distributed tracing.
+- Correct understanding: Dedupe = dedup/event ID; trace = correlation ID.
+- How to remember: "Dedup stops doubles; correlation follows the trail."
+- Recurs? 1
+
+---
+
+### 2026-11-29 — [Topic 063: Choice stated without justification]
+- Mistake: Chose choreography for a four-step checkout, naming only a weakness, without saying why it fits or who owns failure handling (payment OK, inventory fails → refund).
+- Why it's wrong: Interviewers grade the reasoning; for money flows orchestration/Saga is usually expected because compensation needs an owner.
+- Correct understanding: Pick, give the reason tied to the requirements, then name the weakness.
+- How to remember: "Which, why, and who owns failure?"
+- Recurs? 1
+
+---
+
+### 2026-11-29 — [Topic 063: Command defined by its side effect]
+- Mistake: Called SendWelcomeEmail a command because "no one needs to react".
+- Why it's wrong: A command is defined by being imperative and addressed to one service that is expected to act; not needing other reactions is a consequence.
+- Correct understanding: Event = past-tense fact; command = imperative request to a specific receiver.
+- How to remember: "Events say what happened; commands say what to do."
+- Recurs? 1
+
+---
+
 ### 2026-11-29 — [Topic 062: Sizing arithmetic — dropped zero and wrong unit]
 - Mistake: Computed 5000×10×60 as 300,000 (should be 3,000,000) and 200,000×60 B as 12 GB (should be 12 MB).
 - Why it's wrong: A missing zero and a 1,000× unit slip change the conclusion; 12 GB vs 12 MB decides whether state fits in memory trivially.

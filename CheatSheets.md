@@ -1845,3 +1845,18 @@ SIZING: state ~ distinct keys, not events: 5,000/s x 600 s x 1 KB = 3 GB raw vs 
 PICK: seconds-level continuous -> stream | periodic reports -> batch | per-event only -> plain consumer
 ```
 ---
+
+### [063] Event-Driven Architecture
+```
+EVENT = immutable PAST-tense fact (TweetPosted); producer doesn't know consumers -> LOOSE COUPLING
+COMMAND = IMPERATIVE request to ONE service (SendEmail), sender expects it done
+GAINS: decoupling, resilience (log buffers), independent scaling, replay
+COSTS: eventual consistency | tracing -> CORRELATION ID + distributed tracing (NOT dedup ID)
+       | duplicates -> idempotent consumer on dedup/event ID | schema evolution (optional fields, versions) | debugging (DLQ, lag)
+CONSUMER DOWN: producer + others fine; resumes from committed offset; retention must outlast outage
+STYLES: notification (thin, call-back) vs event-carried state transfer (fat, no call-back)
+CHOREOGRAPHY (implicit flow, loose) vs ORCHESTRATION (explicit coordinator); money flows + failure ownership -> orchestration/Saga
+DB + publish = dual-write -> OUTBOX (066)
+PICK: need result now -> sync | many react -> event | one service job -> command/queue
+```
+---

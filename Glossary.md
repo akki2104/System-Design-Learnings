@@ -311,4 +311,9 @@ Kept in alphabetical order.
 | Checkpointing | Saving a stream job's state together with input offsets so it can restart and replay after a crash | [062](Topics/062_Stream_Processing.md) |
 | Lambda vs Kappa | Lambda = batch layer plus stream layer; Kappa = streaming only, reprocess by replaying the log | [062](Topics/062_Stream_Processing.md) |
 
+| Event vs Command | Event = immutable past-tense fact others may react to; command = imperative request addressed to one service expected to carry it out | [063](Topics/063_Event_Driven_Architecture.md) |
+| Event-Carried State Transfer | Events include the data consumers need so they never call back; more decoupling, bigger events, consumers keep copies (vs thin event notification) | [063](Topics/063_Event_Driven_Architecture.md) |
+| Choreography vs Orchestration | Choreography: services react to each other's events with no central controller; orchestration: a coordinator directs each step and tracks state | [063](Topics/063_Event_Driven_Architecture.md) |
+| Correlation ID | An ID passed through every event/call of one logical request so it can be traced across services (distinct from the dedup ID, which prevents duplicate processing) | [063](Topics/063_Event_Driven_Architecture.md) |
+
 <!-- Rows added after each lesson -->

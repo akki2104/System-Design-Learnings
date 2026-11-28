@@ -537,3 +537,11 @@ NOT all individually marked — this block is the authoritative record for this 
 | 2026-12-29 | 062 | Stream Processing | +30 days | Pending |
 | 2027-01-28 | 062 | Stream Processing | +60 days | Pending |
 | 2027-02-27 | 062 | Stream Processing | +90 days | Pending |
+
+| 2026-11-30 | 063 | Event-Driven Architecture | +1 day | Pending |
+| 2026-12-02 | 063 | Event-Driven Architecture | +3 days | Pending |
+| 2026-12-06 | 063 | Event-Driven Architecture | +7 days | Pending |
+| 2026-12-14 | 063 | Event-Driven Architecture | +15 days | Pending |
+| 2026-12-29 | 063 | Event-Driven Architecture | +30 days | Pending |
+| 2027-01-28 | 063 | Event-Driven Architecture | +60 days | Pending |
+| 2027-02-27 | 063 | Event-Driven Architecture | +90 days | Pending |
