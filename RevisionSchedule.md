@@ -529,3 +529,11 @@ NOT all individually marked — this block is the authoritative record for this 
 | 2026-12-28 | 061 | Delivery Guarantees | +30 days | Pending |
 | 2027-01-27 | 061 | Delivery Guarantees | +60 days | Pending |
 | 2027-02-26 | 061 | Delivery Guarantees | +90 days | Pending |
+
+| 2026-11-30 | 062 | Stream Processing | +1 day | Pending |
+| 2026-12-02 | 062 | Stream Processing | +3 days | Pending |
+| 2026-12-06 | 062 | Stream Processing | +7 days | Pending |
+| 2026-12-14 | 062 | Stream Processing | +15 days | Pending |
+| 2026-12-29 | 062 | Stream Processing | +30 days | Pending |
+| 2027-01-28 | 062 | Stream Processing | +60 days | Pending |
+| 2027-02-27 | 062 | Stream Processing | +90 days | Pending |

@@ -15,6 +15,24 @@ Format:
 
 ---
 
+### 2026-11-29 — [Topic 062: Sizing arithmetic — dropped zero and wrong unit]
+- Mistake: Computed 5000×10×60 as 300,000 (should be 3,000,000) and 200,000×60 B as 12 GB (should be 12 MB).
+- Why it's wrong: A missing zero and a 1,000× unit slip change the conclusion; 12 GB vs 12 MB decides whether state fits in memory trivially.
+- Correct understanding: Write the number of zeros explicitly (5,000 × 600 = 3×10^6), then sanity-check the unit (10^6 B = MB).
+- How to remember: "Count the zeros, check the unit."
+- Recurs? 3 — **PERSISTENT** arithmetic care (058 Q2 unevaluated, 061 Q5 unevaluated, 062 Q4 slips).
+
+---
+
+### 2026-11-29 — [Topic 062: Event time vs processing time needed a concrete example]
+- Mistake: Gave the definitions but said "I didn't get that" and left the watermark unanswered.
+- Why it matters: The concept only clicks with a late-arrival example (phone in a tunnel); mentor explained too abstractly.
+- Correct understanding: Event time = when it happened; processing time = when seen; the watermark decides when a window is done; lateness allowance trades completeness for latency.
+- How to remember: "Tunnel tweet: happened 12:00, seen 12:02."
+- Recurs? 1 (resolved in-session; re-check answered correctly)
+
+---
+
 ### 2026-11-28 — [Topic 061 (and 058): Estimation arithmetic left unevaluated]
 - Mistake: Answered a sizing question with an unfinished expression (`2000 * 24 * 3600 * 50`) instead of the number; the same happened in Topic 058 Q2 (`30000/400` with no result).
 - Why it's wrong: A back-of-envelope estimate isn't an answer until the arithmetic is finished and the implication is stated (8.64 GB, which fits in one Redis node). The ones that matter in an interview are exactly these.

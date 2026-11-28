@@ -304,4 +304,11 @@ Kept in alphabetical order.
 | Dual-Write Problem | Updating a database and publishing an event are two systems with no atomic way to do both; a crash between them diverges (fixed by the outbox pattern, Topic 066) | [061](Topics/061_Delivery_Guarantees.md) |
 | Dedup Key / Message ID | A producer-assigned identifier, identical on every redelivery, used by consumers (and idempotent brokers) to recognise duplicates; a broker delivery tag cannot serve because it changes | [061](Topics/061_Delivery_Guarantees.md) |
 
+| Stream Processing | Computing continuously over events as they arrive (seconds), versus batch which processes collected data later | [062](Topics/062_Stream_Processing.md) |
+| Window (Tumbling/Sliding/Session) | Bounded slice of an endless stream to aggregate over: tumbling = fixed, no overlap; sliding = fixed, overlapping; session = grouped by inactivity gaps | [062](Topics/062_Stream_Processing.md) |
+| Event Time vs Processing Time | When an event actually happened vs when the system saw it; group by event time for correctness, which means handling late/out-of-order events | [062](Topics/062_Stream_Processing.md) |
+| Watermark | The stream processor's estimate that all events up to time T have arrived; passing a window's end closes it. Longer lateness allowance = more complete but later | [062](Topics/062_Stream_Processing.md) |
+| Checkpointing | Saving a stream job's state together with input offsets so it can restart and replay after a crash | [062](Topics/062_Stream_Processing.md) |
+| Lambda vs Kappa | Lambda = batch layer plus stream layer; Kappa = streaming only, reprocess by replaying the log | [062](Topics/062_Stream_Processing.md) |
+
 <!-- Rows added after each lesson -->

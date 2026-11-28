@@ -1827,3 +1827,21 @@ PICK: tolerable loss (metrics, pings) -> at-most-once | business events -> at-le
   exact in-Kafka pipeline -> transactions | notifications: low-value at-most-once, important at-least-once+dedup
 ```
 ---
+
+### [062] Stream Processing
+```
+BATCH = process collected data later (hours)   STREAM = process continuously as events arrive (seconds)
+STATELESS (filter/map, one event) vs STATEFUL (counts, joins; needs state)
+WINDOWS: TUMBLING fixed no-overlap | SLIDING fixed overlapping (trending 10m every 1m) | SESSION by inactivity gap
+EVENT TIME (happened) vs PROCESSING TIME (seen): late arrivals (phone in tunnel) -> bucket by EVENT time
+WATERMARK = "events up to T have probably arrived"; passing window end closes it
+  longer lateness allowance = more complete, later | shorter = faster, misses late data
+  too late -> drop or side output for correction
+CHECKPOINT state + offsets -> restart and replay; exactly-once only INSIDE the framework (061)
+TOOLS: Kafka Streams (library) | Flink (true streaming) | Spark Structured Streaming (micro-batch)
+LAMBDA = batch + stream | KAPPA = stream only, replay the log
+SIZING: state ~ distinct keys, not events: 5,000/s x 600 s x 1 KB = 3 GB raw vs 200,000 x 60 B = 12 MB state
+  (sanity-check units!)
+PICK: seconds-level continuous -> stream | periodic reports -> batch | per-event only -> plain consumer
+```
+---
