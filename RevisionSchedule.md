@@ -521,3 +521,11 @@ NOT all individually marked — this block is the authoritative record for this 
 | 2026-12-28 | 060 | Log-Based Streaming (Kafka) | +30 days | Pending |
 | 2027-01-27 | 060 | Log-Based Streaming (Kafka) | +60 days | Pending |
 | 2027-02-26 | 060 | Log-Based Streaming (Kafka) | +90 days | Pending |
+
+| 2026-11-29 | 061 | Delivery Guarantees | +1 day | Pending |
+| 2026-12-01 | 061 | Delivery Guarantees | +3 days | Pending |
+| 2026-12-05 | 061 | Delivery Guarantees | +7 days | Pending |
+| 2026-12-13 | 061 | Delivery Guarantees | +15 days | Pending |
+| 2026-12-28 | 061 | Delivery Guarantees | +30 days | Pending |
+| 2027-01-27 | 061 | Delivery Guarantees | +60 days | Pending |
+| 2027-02-26 | 061 | Delivery Guarantees | +90 days | Pending |

@@ -1804,3 +1804,26 @@ KAFKA vs QUEUE: replay, many readers, high throughput, per-key order -> Kafka |
   task distribution + per-msg retry/delay/DLQ -> queue. Kafka: poison msg blocks its partition, DLQ is DIY.
 ```
 ---
+
+### [061] Delivery Guarantees
+```
+A GUARANTEE BELONGS TO THE WHOLE PIPELINE:  Producer -(1)-> Broker -(2)-> stored -(3)-> Consumer
+  hop1: broker stores, producer's ack LOST -> producer retries -> DUPLICATE
+        fix: IDEMPOTENT PRODUCER (stable ID/sequence AND the broker dedupes on it)
+  hop2: broker dies before persist/replicate -> LOSS   fix: acks=all, replication, persistence
+  hop3: consumer works then crashes before ack/commit -> DUPLICATE  fix: IDEMPOTENT CONSUMER
+  hop3b: ack/commit BEFORE work, then crash -> LOSS   fix: ack/commit AFTER processing
+
+EFFECTIVELY-ONCE = at-least-once delivery + idempotent processing
+  dedup key = PRODUCER-ASSIGNED stable ID (broker delivery tag CHANGES per delivery - unusable)
+  record the ID in the SAME TRANSACTION as the effect (separate steps = crash window, 056)
+KAFKA "EXACTLY-ONCE" = transactions (output + offset commit atomic) ONLY INSIDE KAFKA;
+  external effects (DB, email, payment) still need idempotency.
+DUAL-WRITE (DB + publish event, two systems) -> OUTBOX PATTERN (066).
+DEDUP STORE SIZE = rate x window x bytes/ID : 2000/s x 86,400 x 50 B = 8.64 GB (fits one Redis node)
+  - FINISH the arithmetic and state the implication. Replay can outlive the dedup window.
+
+PICK: tolerable loss (metrics, pings) -> at-most-once | business events -> at-least-once + idempotent |
+  exact in-Kafka pipeline -> transactions | notifications: low-value at-most-once, important at-least-once+dedup
+```
+---

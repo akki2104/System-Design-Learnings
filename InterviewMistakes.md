@@ -15,6 +15,24 @@ Format:
 
 ---
 
+### 2026-11-28 — [Topic 061 (and 058): Estimation arithmetic left unevaluated]
+- Mistake: Answered a sizing question with an unfinished expression (`2000 * 24 * 3600 * 50`) instead of the number; the same happened in Topic 058 Q2 (`30000/400` with no result).
+- Why it's wrong: A back-of-envelope estimate isn't an answer until the arithmetic is finished and the implication is stated (8.64 GB, which fits in one Redis node). The ones that matter in an interview are exactly these.
+- Correct understanding: Finish the multiplication, round, give the unit, then say what it means for the design.
+- How to remember: "Evaluate it, then say what it means."
+- Recurs? 2 — **PERSISTENT** (058 Q2, 061 Q5).
+
+---
+
+### 2026-11-28 — [Topic 061: Delivery Guarantees — notifications]
+- Mistake: Chose at-most-once for push notifications ("fire and forget") without saying which kind of notification.
+- Why it's wrong: For important notifications (OTP, payment confirmation) a missing one is worse than a duplicate, so at-least-once with dedup by notification ID is right; at-most-once only suits low-value ones (e.g. a "like").
+- Correct understanding: Ask what a lost message costs versus a duplicate, and name the kind before choosing.
+- How to remember: "Which is worse — missing it, or seeing it twice?"
+- Recurs? 1
+
+---
+
 ### 2026-10-24 — [Case Study #2: Rate Limiter — Monitoring baseline signals]
 - Mistake: Asked for monitoring signals, led with traffic counts (requests, allowed, blocked), hot shards and misbehaving clients — missing latency, error rate and saturation entirely.
 - Why it's wrong: Specific signals catch specific failures only. The limiter sits on every request's critical path, so its own latency (p99), its Redis timeout/error rate and shard saturation are the first things that break — and the fallback rate (how often fail-open/closed fires) is the key signal that the limiter has stopped limiting.

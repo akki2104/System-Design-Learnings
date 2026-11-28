@@ -299,4 +299,9 @@ Kept in alphabetical order.
 | Consumer Lag | Latest offset minus the consumer's committed offset; the Kafka equivalent of queue depth | [060](Topics/060_Log_Based_Streaming_Kafka.md) |
 | Log Compaction | Retention mode that keeps only the latest value per key | [060](Topics/060_Log_Based_Streaming_Kafka.md) |
 
+| Idempotent Producer | A producer that reuses a stable ID/sequence on retries while the broker deduplicates on it, removing duplicates caused by lost producer acks (Kafka: producer ID + sequence) | [061](Topics/061_Delivery_Guarantees.md) |
+| Kafka Transactions | Atomic consume-process-produce inside Kafka: output messages and the consumer offset commit succeed or fail together; read_committed consumers see only committed output. Exactly-once only inside Kafka | [061](Topics/061_Delivery_Guarantees.md) |
+| Dual-Write Problem | Updating a database and publishing an event are two systems with no atomic way to do both; a crash between them diverges (fixed by the outbox pattern, Topic 066) | [061](Topics/061_Delivery_Guarantees.md) |
+| Dedup Key / Message ID | A producer-assigned identifier, identical on every redelivery, used by consumers (and idempotent brokers) to recognise duplicates; a broker delivery tag cannot serve because it changes | [061](Topics/061_Delivery_Guarantees.md) |
+
 <!-- Rows added after each lesson -->
