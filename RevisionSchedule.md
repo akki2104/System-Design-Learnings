@@ -545,3 +545,11 @@ NOT all individually marked — this block is the authoritative record for this 
 | 2026-12-29 | 063 | Event-Driven Architecture | +30 days | Pending |
 | 2027-01-28 | 063 | Event-Driven Architecture | +60 days | Pending |
 | 2027-02-27 | 063 | Event-Driven Architecture | +90 days | Pending |
+
+| 2026-11-30 | 065 | CQRS | +1 day | Pending |
+| 2026-12-02 | 065 | CQRS | +3 days | Pending |
+| 2026-12-06 | 065 | CQRS | +7 days | Pending |
+| 2026-12-14 | 065 | CQRS | +15 days | Pending |
+| 2026-12-29 | 065 | CQRS | +30 days | Pending |
+| 2027-01-28 | 065 | CQRS | +60 days | Pending |
+| 2027-02-27 | 065 | CQRS | +90 days | Pending |

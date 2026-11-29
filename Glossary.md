@@ -316,4 +316,8 @@ Kept in alphabetical order.
 | Choreography vs Orchestration | Choreography: services react to each other's events with no central controller; orchestration: a coordinator directs each step and tracks state | [063](Topics/063_Event_Driven_Architecture.md) |
 | Correlation ID | An ID passed through every event/call of one logical request so it can be traced across services (distinct from the dedup ID, which prevents duplicate processing) | [063](Topics/063_Event_Driven_Architecture.md) |
 
+| CQRS | Command Query Responsibility Segregation: separate models for writes (normalized, authoritative) and reads (denormalized, query-shaped), synced by events/CDC | [065](Topics/065_CQRS.md) |
+| Read Model / Projection | A copy of data shaped for how it is read (e.g. a Redis timeline, a search index), built from the write side's events; no business rules | [065](Topics/065_CQRS.md) |
+| Event Sourcing | Storing the sequence of events as the source of truth instead of overwriting current state; state is rebuilt by replaying the events. Independent of CQRS, often paired | [065](Topics/065_CQRS.md) |
+
 <!-- Rows added after each lesson -->

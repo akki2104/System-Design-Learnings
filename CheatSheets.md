@@ -1860,3 +1860,17 @@ DB + publish = dual-write -> OUTBOX (066)
 PICK: need result now -> sync | many react -> event | one service job -> command/queue
 ```
 ---
+
+### [065] CQRS
+```
+CQRS = separate WRITE model (normalized, authoritative, business rules) and READ model (denormalized, query-shaped, no rules)
+SYNC: events (063) or CDC (066) -> read model is EVENTUALLY consistent
+LEVELS: 1 same DB separate code | 2 read replicas | 3 separate stores (SQL + Redis/Elasticsearch) -> pick lightest that works
+GAINS: scale reads/writes independently; per-use-case read shapes; right DB per side
+COSTS: eventual consistency, more moving parts, sync/dual-write risk (outbox 066), overkill for simple CRUD
+READ-YOUR-OWN-WRITE: show author's change locally or route their reads to primary for a few seconds
+REBUILD a wiped read model: replay the log (060) or throttled backfill; lazy refill alone -> stampede (035)
+CQRS != EVENT SOURCING (events as source of truth, replay to rebuild state); often paired, independent
+PICK: reads >> writes with a different shape -> CQRS | simple CRUD -> single model
+```
+---

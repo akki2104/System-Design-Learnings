@@ -15,6 +15,15 @@ Format:
 
 ---
 
+### 2026-11-29 — [Topic 065: Rebuilding a wiped read model]
+- Mistake: Said a wiped Redis timeline store would simply refill from the DB on cache misses.
+- Why it's wrong: Rebuilding a timeline means gathering tweets from all followees; a full wipe makes every user miss at once and stampedes the DB (Topic 035).
+- Correct understanding: Replay the Kafka log or run a throttled backfill, prioritizing active users; lazy refill for the rest.
+- How to remember: "Wipe = everyone misses at once; replay, don't stampede."
+- Recurs? 1 (links to stampede, 035)
+
+---
+
 ### 2026-11-29 — [Topic 063: Dedup ID used for tracing]
 - Mistake: For "hard to trace the flow" the fix given was the dedup ID.
 - Why it's wrong: A dedup ID stops duplicate processing; tracing across services needs a correlation ID passed through every event plus distributed tracing.
