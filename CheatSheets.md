@@ -1888,3 +1888,18 @@ BROKER DOWN: tweets succeed, outbox rows PILE UP, feeds stale; relay DRAINS back
 CLEAN UP: delete/archive sent outbox rows
 ```
 ---
+
+### [096] Object / Blob Storage
+```
+OBJECT = bytes + metadata, flat KEY in a BUCKET, HTTP API (PUT/GET/DELETE); no folders, no in-place edit (replace whole object)
+BLOCK (EBS: DB/OS disk) | FILE (NFS: shared folders) | OBJECT (S3: photos/video/backups at scale)
+PATTERN: DB keeps KEY + metadata; bytes live in object storage. NOT BLOBs in SQL, NOT app-server disks (stateful)
+UPLOAD: client -> API (auth) -> PRE-SIGNED URL (signed for one key + op + expiry) -> client PUTs DIRECT to storage
+  saves server bandwidth/CPU; upload-complete EVENT -> async workers (thumbnails, transcode, scan)
+BIG FILES: MULTIPART (parallel parts, retry only failed, assemble)
+SERVE: CDN in front; content-hashed/versioned keys = cache forever, new version = new key
+DURABILITY (11 nines): redundancy across devices/AZs via replication or ERASURE CODING | AVAILABILITY is separate, lower
+LIFECYCLE: hot -> infrequent -> archive -> delete; versioning guards overwrite/delete
+SIZING: 50M x 2 MB = 10^14 B = 100 TB/day -> ~36.5 PB/yr. UNIT LADDER KB 10^3, MB 10^6, GB 10^9, TB 10^12, PB 10^15
+```
+---

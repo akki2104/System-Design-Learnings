@@ -325,4 +325,11 @@ Kept in alphabetical order.
 | Outbox Relay | The process that moves outbox rows to the broker, by polling the table or by CDC reading the log; at-least-once, so consumers dedupe on event ID | [066](Topics/066_CDC_and_Outbox_Pattern.md) |
 | Debezium | A common open-source CDC tool that reads database logs (WAL/binlog) and publishes change events to Kafka | [066](Topics/066_CDC_and_Outbox_Pattern.md) |
 
+| Object Storage | Flat store of objects (bytes + metadata) addressed by key inside a bucket, accessed over HTTP APIs (S3, GCS, Azure Blob); no folders, no in-place edits, huge scale and durability | [096](Topics/096_Object_Blob_Storage.md) |
+| Pre-signed URL | A short-lived URL cryptographically signed for one object key and operation so a client can upload/download directly to storage without credentials or proxying through servers | [096](Topics/096_Object_Blob_Storage.md) |
+| Multipart Upload | Splitting a large file into parts uploaded in parallel and retried individually, then assembled by the store; gives speed and resumability | [096](Topics/096_Object_Blob_Storage.md) |
+| Erasure Coding | Splitting data into fragments plus parity pieces so any sufficient subset rebuilds the original; more space-efficient than full copies | [096](Topics/096_Object_Blob_Storage.md) |
+| Durability vs Availability | Durability = data survives (not lost); availability = it can be read right now; S3: 11 nines durability, lower availability | [096](Topics/096_Object_Blob_Storage.md) |
+| Lifecycle Policy | Rules that automatically move objects to cheaper storage classes or delete them after set ages | [096](Topics/096_Object_Blob_Storage.md) |
+
 <!-- Rows added after each lesson -->

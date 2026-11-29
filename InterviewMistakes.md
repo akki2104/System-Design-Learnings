@@ -15,6 +15,24 @@ Format:
 
 ---
 
+### 2026-11-29 — [Topic 096: Unit conversion in sizing (10^14 B = 100 TB, not 10 TB)]
+- Mistake: Computed 50×10^6 × 2×10^6 B = 10^14 B correctly, then converted it to "10 TB"; the yearly figure was "3650" with no unit.
+- Why it's wrong: 10^12 B = 1 TB, so 10^14 B = 100 TB/day and ~36.5 PB/year; a 10× unit slip changes the storage plan. The "what does it mean" half also missed lifecycle tiering for old data.
+- Correct understanding: Use the unit ladder KB 10^3, MB 10^6, GB 10^9, TB 10^12, PB 10^15; always attach a unit; finish with the design implication.
+- How to remember: "Count the zeros, check the unit, name the tier."
+- Recurs? 4 — **PERSISTENT** (058 Q2, 061 Q5, 062 Q4, 096 Q5). Steps were written out this time (progress); failure was the unit conversion.
+
+---
+
+### 2026-11-29 — [Topic 096: Pre-signed URL safety/benefit stated incompletely]
+- Mistake: Gave safety as only "the server checks authn/authz first" and did not say what the pattern saves.
+- Why it's wrong: It saves server bandwidth/CPU (servers never carry bytes), and the URL is signed for one key, operation and expiry so the client can't alter or reuse it and holds no credentials.
+- Correct understanding: Auth check + scoped, expiring signature; benefit = bytes bypass your servers.
+- How to remember: "Authorize first, scope the signature, skip the proxy."
+- Recurs? 1
+
+---
+
 ### 2026-11-29 — [Topic 066: Correlation ID named for deduplication (repeat of 063)]
 - Mistake: Said consumers dedupe "with the correlation ID or event ID".
 - Why it's wrong: Dedup uses the event/message ID; the correlation ID follows a request across services for tracing (Topic 063 mistake, repeated).

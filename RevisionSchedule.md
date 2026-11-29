@@ -561,3 +561,11 @@ NOT all individually marked — this block is the authoritative record for this 
 | 2026-12-29 | 066 | CDC & Outbox Pattern | +30 days | Pending |
 | 2027-01-28 | 066 | CDC & Outbox Pattern | +60 days | Pending |
 | 2027-02-27 | 066 | CDC & Outbox Pattern | +90 days | Pending |
+
+| 2026-11-30 | 096 | Object/Blob Storage | +1 day | Pending |
+| 2026-12-02 | 096 | Object/Blob Storage | +3 days | Pending |
+| 2026-12-06 | 096 | Object/Blob Storage | +7 days | Pending |
+| 2026-12-14 | 096 | Object/Blob Storage | +15 days | Pending |
+| 2026-12-29 | 096 | Object/Blob Storage | +30 days | Pending |
+| 2027-01-28 | 096 | Object/Blob Storage | +60 days | Pending |
+| 2027-02-27 | 096 | Object/Blob Storage | +90 days | Pending |

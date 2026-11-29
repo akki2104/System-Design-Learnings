@@ -216,3 +216,14 @@ The one test: IS IT RECONSTRUCTIBLE from a durable store beneath it?
 | **Raw table CDC (no outbox)** | Replicating data to search, cache, warehouse or read models; the consumers can tolerate your table schema | Events between services that should stay decoupled from your schema |
 
 **Interview-ready "why not" phrase:** *"Not two separate writes — a crash between the DB commit and the publish loses the event. I'd write the event to an outbox in the same transaction and let CDC publish it, with idempotent consumers."*
+
+### Storage type: Object vs Block vs File vs database BLOB (Topic 096)
+
+| Option | Pick it when | Do NOT pick it when |
+|---|---|---|
+| **Object storage (S3/GCS/Azure Blob)** | Photos, videos, backups, logs, static assets; huge scale, high durability, cheap per GB, served via CDN | You need in-place edits, POSIX file semantics, or low-latency random block I/O (databases) |
+| **Block storage (EBS)** | A database's data files or an OS disk attached to one server | You need to share files across many servers or store unbounded media cheaply |
+| **File storage (NFS/EFS)** | Shared hierarchical file system across servers | Massive-scale media serving (cost, scale) |
+| **Database BLOB column** | Tiny, tightly-coupled binary values where transactional consistency with the row matters | Photos/videos: bloats the DB, slows backups and replication, wastes DB I/O |
+
+**Interview-ready "why not" phrase:** *"Not BLOBs in the database — it bloats the DB and slows backups and replication. Bytes go to object storage, the DB keeps the key, and clients upload directly with pre-signed URLs."*
