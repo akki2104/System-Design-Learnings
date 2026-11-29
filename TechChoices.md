@@ -205,3 +205,14 @@ The one test: IS IT RECONSTRUCTIBLE from a durable store beneath it?
 **Interview-ready "why not" phrase:** *"Not a Redis List here — if the worker dies after popping, the message is gone. I want per-message acknowledgement and redelivery, so a broker queue, with idempotent consumers and a dead-letter queue."*
 
 <!-- Topic 031 will consolidate the full DB decision framework -->
+
+### Reliable publish: Outbox + polling vs CDC vs two separate writes (Topics 061, 066)
+
+| Option | Pick it when | Do NOT pick it when |
+|---|---|---|
+| **Two separate writes (DB, then publish)** | Never for events that must not be lost | Any case where a crash between the writes would leave the DB and consumers inconsistent (dual-write problem) |
+| **Outbox + polling relay** | Modest volume, any DB, you want the simplest reliable setup | High volume or tight latency (polling load and delay) |
+| **Outbox + CDC relay (Debezium)** | High volume, low latency, clean domain events; you can run a CDC tool | You can't operate Kafka Connect/Debezium or your DB log isn't accessible |
+| **Raw table CDC (no outbox)** | Replicating data to search, cache, warehouse or read models; the consumers can tolerate your table schema | Events between services that should stay decoupled from your schema |
+
+**Interview-ready "why not" phrase:** *"Not two separate writes — a crash between the DB commit and the publish loses the event. I'd write the event to an outbox in the same transaction and let CDC publish it, with idempotent consumers."*

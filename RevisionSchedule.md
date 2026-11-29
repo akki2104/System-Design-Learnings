@@ -553,3 +553,11 @@ NOT all individually marked — this block is the authoritative record for this 
 | 2026-12-29 | 065 | CQRS | +30 days | Pending |
 | 2027-01-28 | 065 | CQRS | +60 days | Pending |
 | 2027-02-27 | 065 | CQRS | +90 days | Pending |
+
+| 2026-11-30 | 066 | CDC & Outbox Pattern | +1 day | Pending |
+| 2026-12-02 | 066 | CDC & Outbox Pattern | +3 days | Pending |
+| 2026-12-06 | 066 | CDC & Outbox Pattern | +7 days | Pending |
+| 2026-12-14 | 066 | CDC & Outbox Pattern | +15 days | Pending |
+| 2026-12-29 | 066 | CDC & Outbox Pattern | +30 days | Pending |
+| 2027-01-28 | 066 | CDC & Outbox Pattern | +60 days | Pending |
+| 2027-02-27 | 066 | CDC & Outbox Pattern | +90 days | Pending |

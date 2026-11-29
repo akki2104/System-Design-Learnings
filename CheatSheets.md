@@ -1874,3 +1874,17 @@ CQRS != EVENT SOURCING (events as source of truth, replay to rebuild state); oft
 PICK: reads >> writes with a different shape -> CQRS | simple CRUD -> single model
 ```
 ---
+
+### [066] CDC & Outbox Pattern
+```
+DUAL-WRITE: DB + broker = two systems, no shared txn; crash between -> lost event. try/catch+retry doesn't help (retry code dies with the process)
+OUTBOX: ONE transaction writes business row + outbox row; RELAY publishes outbox rows afterwards
+  -> at-least-once -> consumers idempotent on EVENT_ID (not correlation ID) -> effectively-once
+RELAY: polling (simple, load, latency) | CDC (read the WAL/binlog; cheap, commit-ordered, event-driven; Debezium)
+CDC STANDALONE: stream table changes to search index, cache, warehouse, CQRS read models - app publishes nothing
+OUTBOX (clean domain events, decoupled from schema) vs RAW TABLE CDC (row changes, exposes schema)
+  best practice: outbox + CDC relay
+BROKER DOWN: tweets succeed, outbox rows PILE UP, feeds stale; relay DRAINS backlog on recovery (burst); monitor outbox size/relay lag
+CLEAN UP: delete/archive sent outbox rows
+```
+---

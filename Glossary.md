@@ -320,4 +320,9 @@ Kept in alphabetical order.
 | Read Model / Projection | A copy of data shaped for how it is read (e.g. a Redis timeline, a search index), built from the write side's events; no business rules | [065](Topics/065_CQRS.md) |
 | Event Sourcing | Storing the sequence of events as the source of truth instead of overwriting current state; state is rebuilt by replaying the events. Independent of CQRS, often paired | [065](Topics/065_CQRS.md) |
 
+| Outbox Pattern | Write the business row and an event row (outbox table) in one DB transaction; a relay publishes outbox rows to the broker afterwards. Solves the dual-write problem; delivery is at-least-once | [066](Topics/066_CDC_and_Outbox_Pattern.md) |
+| Change Data Capture (CDC) | Streaming every insert/update/delete of a database as events by reading its write-ahead log (e.g. Debezium); cheap, commit-ordered, no app changes | [066](Topics/066_CDC_and_Outbox_Pattern.md) |
+| Outbox Relay | The process that moves outbox rows to the broker, by polling the table or by CDC reading the log; at-least-once, so consumers dedupe on event ID | [066](Topics/066_CDC_and_Outbox_Pattern.md) |
+| Debezium | A common open-source CDC tool that reads database logs (WAL/binlog) and publishes change events to Kafka | [066](Topics/066_CDC_and_Outbox_Pattern.md) |
+
 <!-- Rows added after each lesson -->

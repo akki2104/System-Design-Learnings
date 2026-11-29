@@ -15,6 +15,24 @@ Format:
 
 ---
 
+### 2026-11-29 — [Topic 066: Correlation ID named for deduplication (repeat of 063)]
+- Mistake: Said consumers dedupe "with the correlation ID or event ID".
+- Why it's wrong: Dedup uses the event/message ID; the correlation ID follows a request across services for tracing (Topic 063 mistake, repeated).
+- Correct understanding: Dedup = event ID; trace = correlation ID.
+- How to remember: "Dedup stops doubles; correlation follows the trail."
+- Recurs? 2 — **PERSISTENT** (063, 066).
+
+---
+
+### 2026-11-29 — [Topic 066: Broker outage answered without the mechanism]
+- Mistake: Said everything behaves normally once Kafka returns, without naming what happens meanwhile.
+- Why it's wrong: The point is that outbox rows pile up in the DB, feeds are stale during the outage, and the relay drains the backlog (possibly a burst) on recovery; outbox size and relay lag must be monitored.
+- Correct understanding: Name the buffer, the staleness window, and the catch-up.
+- How to remember: "Outage = backlog in the outbox, drained on return."
+- Recurs? 1
+
+---
+
 ### 2026-11-29 — [Topic 065: Rebuilding a wiped read model]
 - Mistake: Said a wiped Redis timeline store would simply refill from the DB on cache misses.
 - Why it's wrong: Rebuilding a timeline means gathering tweets from all followees; a full wipe makes every user miss at once and stampedes the DB (Topic 035).
