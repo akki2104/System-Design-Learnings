@@ -1903,3 +1903,22 @@ LIFECYCLE: hot -> infrequent -> archive -> delete; versioning guards overwrite/d
 SIZING: 50M x 2 MB = 10^14 B = 100 TB/day -> ~36.5 PB/yr. UNIT LADDER KB 10^3, MB 10^6, GB 10^9, TB 10^12, PB 10^15
 ```
 ---
+
+---
+
+### [R01b] News Feed Fan-Out & Redis Timelines
+```
+PULL (fan-out on READ): on app open fetch all followees, merge, sort, top 20. 500 followees x 100K loads/s = 50M lookups/s -> not feasible
+PUSH (fan-out on WRITE): on tweet, copy tweet_id into EVERY follower's mailbox; read = one lookup. Default because reads >> writes
+WRITE AMPLIFICATION: 1 tweet = 1 write PER FOLLOWER. 50M followers at ~1M writes/s = ~50 s for one tweet, mostly wasted
+HYBRID: normal author -> push; celebrity (>~1M followers) -> push to NOBODY, merge at READ (~5 lookups, one per celebrity, vs ~500 for full pull)
+        skip inactive users (rebuild on demand)
+MAILBOX: Redis ZSET timeline:{uid}; member = tweet_id ONLY, score = ms timestamp (NOT raw 63-bit Snowflake: scores are doubles, exact to 2^53)
+  ZADD (idempotent: duplicate Kafka delivery harmless) + ZREMRANGEBYRANK cap ~800; read ZREVRANGE 0 19; paginate by score, not offset
+  ids only: no duplicate text storage, one source of truth (delete/edit once), small. Then HYDRATE from tweets DB; filter deleted at read
+LAYERS: Kafka (+outbox) = delivery truck | fan-out workers = copy ids (idempotent consumers) | Redis ZSET = mailbox. Timeline = rebuildable CACHE
+FLOW: tweets DB + outbox -> Kafka -> worker: follower lookup + celebrity check -> ZADD each follower -> reader: ZREVRANGE, merge celebs, hydrate
+SIZING: 800 x 50 B = 40 KB/user x 10^8 = ~4 TB -> Redis Cluster by user_id
+TWO "FAN-OUT"s: messaging (Kafka consumer groups) vs feed (copy id to followers)
+```
+---

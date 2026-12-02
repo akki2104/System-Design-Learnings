@@ -2,11 +2,13 @@
 
 ## Dashboard
 ```
-Last Updated    : 2026-11-29
+Last Updated    : 2026-12-02
 Current Module  : Module 6 — Messaging, Streaming & Async (learner chose to cover the whole module as
                   the prerequisite batch for Case Study #3, Twitter / News Feed)
 Current Topic   : 058, 056, 059, 060, 061, 062, 063, 065, 066, 096 done (Module 6 batch complete). Next: the deferred R01 Redis
                   pieces (counters, sorted sets/timelines, Pub/Sub, Streams), then Case Study #3 Twitter (064 skipped).
+                  UPDATE 2026-12-02: R01b (News Feed Fan-Out & Redis Timelines) taught and recorded; counters + Pub/Sub still
+                  deferred (teach inside CS#3 when needed). NEXT: Case Study #3 Twitter / News Feed (learner-driven).
 Topics Mastered : 0 / 114 (HLD)   0 / 19 (LLD)   0 / 54 (Case Studies)
 Topics Completed: 56 HLD (001-044, 056, 058, 059, 060, 061, 062, 063, 065, 066, 071, 096, 098) — MODULES 1, 2 & 3 COMPLETE, MODULE 4 THEORY COMPLETE
                   + 2 LLD (L001, L002 — LLD Session 1/6, see tracker below)
@@ -18,6 +20,8 @@ Track R (Tech)  : R01 Redis — 🟡 PARTIALLY TAUGHT (2026-09-27 → 2026-10-06
                   persistence/atomicity (§4.9). Deferred JIT (learner's choice, 2026-10-06): §4.8
                   (c)-(l) and §5-§24 — teach before the case study that needs each (#3 Twitter,
                   #4 WhatsApp, #5 Notification, #9 Uber, #13 Leaderboard).
+                  2026-12-02: timeline slice taught as R01b (Topics/R01b_News_Feed_Fan_Out_and_Redis_Timelines.md,
+                  confidence 3/5, 7 spaced-repetition rows added). Still deferred: counters, Pub/Sub, Streams, etc.
 Revisions Due   : 013 (+1d, PERSISTENT ×3), 025 (+1d, reset) both due 2026-07-23 — now well overdue. Learner revises on own cadence.
 Top Weak Areas  : PERSISTENT x4 - back-of-envelope arithmetic/units (058 Q2, 061 Q5, 062 Q4, 096 Q5: use the unit ladder KB 10^3 ... TB 10^12, PB 10^15): finish the multiplication and state the implication. PERSISTENT (×3, needs mnemonic drill not re-explanation) — 013 gRPC browser blocker (3rd different wrong reason). PERSISTENT (×3, teaching method changed to numeric example) — 015 short-polling latency-vs-waste. PERSISTENT ×2, now confirmed in CS001 too — reads-in-write-QPS/estimation formula (skipped ÷86400, 10x storage slip). PERSISTENT (×2, needs 60s drill next session) — 032 display-vs-transactional staleness. PERSISTENT ×2 (CS1+CS2) — monitoring answers lead with specific counts and skip the baseline four (latency/traffic/errors/saturation) — drill before Case Study #3. New (CS2): placed atomic logic outside the datastore (re-created the race); "memory forces Cluster" (only QPS does); wrong "SPOF" rationale for a separate service; keyed /login by user ID. New (CS001): a recurring first-pass pattern of plausible-but-imprecise answers on mechanism questions (301/302, cache-skip in redirect narration, auto-increment contradicting the chosen DB, Redis sharding-vs-replication, DynamoDB rebalance source, CDN scaling-axis conflation, monitoring baseline-signals gap) — all self-corrected same-turn once precisely named; watch whether the "check against what I decided two steps ago" habit forms by Case Study #2. 043 clean pass but needed a nudge to supply the requested conflicting-criteria example. 042 virtual-node placement mischaracterized as "equidistant" (self-corrected). 041 credited per-shard replication only with read-scaling, omitted its primary availability/SPOF-prevention role. 040 cosmetic-vs-correctness staleness gap (self-corrected). 037 L1-cache-as-cluster-node mix-up (self-corrected). 036 "Redis fast enough to BE a database" inversion (self-corrected). 034 hashmap-alone-for-LRU + TTL-refreshes-on-read misconceptions (both corrected). 033 first-pass cache-aside write path omitted cache invalidation (self-corrected). 031 polyglot-persistence-under-pressure gap. 035, 039, 044, 098, L001, L002: clean passes, no new gaps.
 

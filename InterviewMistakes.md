@@ -562,3 +562,12 @@ Format:
 - How to remember: "Before answering, check it against what you already decided two steps ago."
 - Recurs? 1 (first full case-study attempt; watch for whether this self-check habit forms by Case Study #2)
 
+
+---
+
+### 2026-12-02 — [R01b: News Feed Fan-Out & Redis Timelines]
+- Mistake: (1) Gave only "cheap/fast to read" as the reason the mailbox stores ids instead of tweet text, omitting no-duplicate-storage and single-source-of-truth (edit/delete once). (2) Asked why the hybrid read is cheap compared with full pull, answered by comparing it with pushing to millions (a different baseline), and counted lookups per tweet ("10 extra calls") instead of per celebrity fetched (5). (3) End-to-end walk-through skipped the follower lookup, the celebrity check, writing to all three followers, and the `ZREVRANGE` top-20 read before hydration.
+- Why it's wrong: Each answer was directionally right but stopped short of the specific mechanism or baseline the question asked for. Same first-pass-imprecision pattern flagged in Case Study #1 (answering a neighbouring question rather than the exact one asked).
+- Correct understanding: Ids-only = three reasons (small, no duplicate storage, one source of truth). Hybrid read cost: ~5 celebrity lookups versus ~500 for full pull, cost counted per account fetched. The worker always does follower lookup + celebrity check before the push. Pieces understood after one-concept-at-a-time re-teaching (fan-out read/write, mailbox, sorted-set idempotency and celebrity hybrid all answered correctly or mostly correctly on the second pass).
+- How to remember: "Answer the question that was asked: compare against the baseline named in the question, and count per thing fetched."
+- Recurs? 2 — PERSISTENT (same first-pass-imprecision pattern as CS#1)

@@ -333,3 +333,10 @@ Kept in alphabetical order.
 | Lifecycle Policy | Rules that automatically move objects to cheaper storage classes or delete them after set ages | [096](Topics/096_Object_Blob_Storage.md) |
 
 <!-- Rows added after each lesson -->
+
+| Fan-out on Read (Pull) | Building a user's timeline when they open the app by fetching, merging and sorting recent items from everyone they follow; cheap to write, expensive to read | [R01b](Topics/R01b_News_Feed_Fan_Out_and_Redis_Timelines.md) |
+| Fan-out on Write (Push) | Copying a new item's id into every follower's precomputed timeline at post time so reads are one lookup; one write per follower | [R01b](Topics/R01b_News_Feed_Fan_Out_and_Redis_Timelines.md) |
+| Write Amplification | One logical write becoming many physical writes (one tweet = one write per follower); breaks down for accounts with millions of followers | [R01b](Topics/R01b_News_Feed_Fan_Out_and_Redis_Timelines.md) |
+| Hybrid Fan-out | Push for normal accounts, no push for celebrities (merged at read time), and skip inactive users | [R01b](Topics/R01b_News_Feed_Fan_Out_and_Redis_Timelines.md) |
+| Timeline (Mailbox) | A user's precomputed feed, stored as a Redis sorted set `timeline:{uid}` of tweet ids scored by millisecond timestamp, capped around 800 | [R01b](Topics/R01b_News_Feed_Fan_Out_and_Redis_Timelines.md) |
+| Hydration | Fetching the full objects (tweet text, author, counts) for a list of ids read from a timeline, in one batch from the source DB or its cache | [R01b](Topics/R01b_News_Feed_Fan_Out_and_Redis_Timelines.md) |

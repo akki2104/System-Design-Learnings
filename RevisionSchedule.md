@@ -569,3 +569,11 @@ NOT all individually marked — this block is the authoritative record for this 
 | 2026-12-29 | 096 | Object/Blob Storage | +30 days | Pending |
 | 2027-01-28 | 096 | Object/Blob Storage | +60 days | Pending |
 | 2027-02-27 | 096 | Object/Blob Storage | +90 days | Pending |
+
+| 2026-12-03 | R01b | News Feed Fan-Out & Redis Timelines | +1 day | Pending |
+| 2026-12-05 | R01b | News Feed Fan-Out & Redis Timelines | +3 days | Pending |
+| 2026-12-09 | R01b | News Feed Fan-Out & Redis Timelines | +7 days | Pending |
+| 2026-12-17 | R01b | News Feed Fan-Out & Redis Timelines | +15 days | Pending |
+| 2027-01-01 | R01b | News Feed Fan-Out & Redis Timelines | +30 days | Pending |
+| 2027-01-31 | R01b | News Feed Fan-Out & Redis Timelines | +60 days | Pending |
+| 2027-03-02 | R01b | News Feed Fan-Out & Redis Timelines | +90 days | Pending |
