@@ -4,7 +4,7 @@ Backend projects chosen to turn the system design theory in this repository into
 Each document is a design and build plan written before any code: requirements, estimation, API,
 data model, high-level design, deep dives, failure handling, tradeoffs, an LLD plan and milestones.
 
-**Decided:** 2026-11-17 · **Status:** designs finalized, nothing built yet · **Order:** build 1, then 2, then 3.
+**Decided:** 2026-11-17 · **P03 revised:** 2026-12-07 (after Module 6) · **Status:** designs finalized, nothing built yet · **Order:** build 1, then 2, then 3.
 
 | # | Project | Core problem | Main topics exercised |
 |---|---------|--------------|-----------------------|
@@ -15,7 +15,7 @@ data model, high-level design, deep dives, failure handling, tradeoffs, an LLD p
 ## Why this order
 1. **Ticket booking** has the clearest result to demonstrate and uses topics already studied.
 2. **Wallet ledger** reuses the same locking skills and adds a stricter correctness bar.
-3. **Webhook delivery** needs retries, backoff and delivery guarantees, which are still ahead in the curriculum.
+3. **Webhook delivery** needs retries, backoff and circuit breaking. Delivery guarantees, Kafka, outbox and CQRS are now studied and folded into the revised design, but Topics 069 (retry/backoff) and 070 (circuit breaker) are still untaught, so it stays last.
 
 ## Ground rules
 - Every project starts by building the broken version and a test that reproduces the bug.
