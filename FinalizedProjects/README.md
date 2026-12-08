@@ -6,9 +6,11 @@ data model, high-level design, deep dives, failure handling, tradeoffs, an LLD p
 
 **Decided:** 2026-11-17 · **P03 revised:** 2026-12-07 (after Module 6) · **Status:** designs finalized, nothing built yet · **Order:** build 1, then 2, then 3.
 
+**P01 moved 2026-12-08:** its plan and time log now live in the code repository, [Ticket-Booking-Flash-Sale](https://github.com/akki2104/Ticket-Booking-Flash-Sale), under `docs/planning/`. That repo has its own `CLAUDE.md` and is where the build happens. P02 and P03 stay here until their turn.
+
 | # | Project | Core problem | Main topics exercised |
 |---|---------|--------------|-----------------------|
-| 1 | [Ticket Booking / Flash Sale](P01_Ticket_Booking_Flash_Sale.md) | 10,000 users, 100 seats, zero oversells | Locking strategies, seat holds with expiry, idempotent confirm, Redis fast path |
+| 1 | [Ticket Booking / Flash Sale](https://github.com/akki2104/Ticket-Booking-Flash-Sale/blob/main/docs/planning/P01_DESIGN_PLAN.md) | 10,000 users, 100 seats, zero oversells | Locking strategies, seat holds with expiry, idempotent confirm, Redis fast path |
 | 2 | [Wallet / Payment Ledger](P02_Wallet_Payment_Ledger.md) | Money never created, lost or moved twice | ACID transactions, double-entry ledger, deadlock avoidance, idempotency keys |
 | 3 | [Webhook Delivery Service](P03_Webhook_Delivery_Service.md) | Deliver every event at least once to servers you don't control | Durable queue, retries with backoff, dead-letter and replay, rate limiting, signatures |
 

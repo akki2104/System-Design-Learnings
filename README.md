@@ -63,7 +63,7 @@ failure handling, tradeoffs, an LLD plan and build milestones. They will be buil
 
 | # | Project | Core problem |
 |---|---------|--------------|
-| 1 | [Ticket Booking / Flash Sale](FinalizedProjects/P01_Ticket_Booking_Flash_Sale.md) | 10,000 users, 100 seats, zero oversells |
+| 1 | [Ticket Booking / Flash Sale](https://github.com/akki2104/Ticket-Booking-Flash-Sale/blob/main/docs/planning/P01_DESIGN_PLAN.md) | 10,000 users, 100 seats, zero oversells |
 | 2 | [Wallet / Payment Ledger](FinalizedProjects/P02_Wallet_Payment_Ledger.md) | Money never created, lost or moved twice |
 | 3 | [Webhook Delivery Service](FinalizedProjects/P03_Webhook_Delivery_Service.md) | Deliver every event at least once to servers you don't control |
 
